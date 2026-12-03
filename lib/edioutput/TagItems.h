@@ -3,7 +3,7 @@
     This defines a few TAG items as defined ETSI TS 102 821 and
     ETSI TS 102 693
 
-   Copyright (C) 2019
+   Copyright (C) 2026
    Matthias P. Braendli, matthias.braendli@mpb.li
 
     http://www.opendigitalradio.org
@@ -30,9 +30,9 @@
 
 #include <vector>
 #include <array>
-#include <chrono>
 #include <string>
 #include <cstdint>
+#include <ctime>
 
 namespace edi {
 

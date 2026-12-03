@@ -3,7 +3,7 @@
     This defines a few TAG items as defined ETSI TS 102 821 and
     ETSI TS 102 693
 
-   Copyright (C) 2019
+   Copyright (C) 2026
    Matthias P. Braendli, matthias.braendli@mpb.li
 
     http://www.opendigitalradio.org
@@ -28,7 +28,6 @@
 
 #include "TagItems.h"
 #include <vector>
-#include <iostream>
 #include <string>
 #include <cstdint>
 #include <stdexcept>
@@ -127,8 +126,6 @@ std::vector<uint8_t> TagDETI::Assemble()
     packet[5] = (taglength >> 16) & 0xFF;
     packet[6] = (taglength >> 8) & 0xFF;
     packet[7] = taglength & 0xFF;
-
-    dlfc = (dlfc+1) % 5000;
 
     /*
     std::cerr << "TagItem deti, packet.size " << packet.size() << std::endl;
@@ -252,8 +249,6 @@ std::vector<uint8_t> TagDSTI::Assemble()
     packet[5] = (taglength >> 16) & 0xFF;
     packet[6] = (taglength >> 8) & 0xFF;
     packet[7] = taglength & 0xFF;
-
-    dlfc = (dlfc+1) % 5000;
 
     /*
     std::cerr << "TagItem dsti, packet.size " << packet.size() << std::endl;

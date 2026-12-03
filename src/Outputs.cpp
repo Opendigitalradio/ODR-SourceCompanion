@@ -212,7 +212,6 @@ bool EDI::write_frame(const uint8_t *buf, size_t len)
     m_edi_tagDSTI.tsta = m_timestamp & 0xffffff;
 
     m_edi_tagDSTI.rfadf = false;
-    // DFCT is handled inside the TagDSTI
 
     edi::TagSSm edi_tagPayload;
     // TODO make edi_tagPayload.stid configurable
@@ -242,6 +241,7 @@ bool EDI::write_frame(const uint8_t *buf, size_t len)
 
     m_edi_sender->write(edi_tagpacket);
 
+    m_edi_tagDSTI.dlfc = (m_edi_tagDSTI.dlfc + 1) % 5000;
     m_num_frames_sent++;
 
     // TODO Handle TCP disconnect
